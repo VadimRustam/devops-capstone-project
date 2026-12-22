@@ -141,3 +141,10 @@ class TestAccountService(TestCase):
         """It should reject unsupported HTTP methods"""
         response = self.client.patch(BASE_URL)
         self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
+    def test_list_all_accounts(self):
+        """It should List all accounts in the service"""
+        self._create_accounts(5)
+        response = self.client.get(BASE_URL)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.get_json()), 5)
