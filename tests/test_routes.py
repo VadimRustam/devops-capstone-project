@@ -160,7 +160,6 @@ class TestAccountService(TestCase):
         )
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
 
-
     def test_list_all_accounts(self):
         """It should List all accounts in the service"""
         self._create_accounts(5)
