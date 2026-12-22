@@ -128,3 +128,12 @@ def list_accounts():
     """List all Accounts"""
     accounts = Account.all()
     return jsonify([account.serialize() for account in accounts]), status.HTTP_200_OK
+
+
+@app.route("/accounts/<int:account_id>", methods=["DELETE"])
+def delete_accounts(account_id):
+    """Delete an Account"""
+    account = Account.find(account_id)
+    if account:
+        account.delete()
+    return "", status.HTTP_204_NO_CONTENT
