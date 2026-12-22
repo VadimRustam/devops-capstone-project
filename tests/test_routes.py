@@ -142,6 +142,25 @@ class TestAccountService(TestCase):
         response = self.client.patch(BASE_URL)
         self.assertEqual(response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
 
+    def test_update_account(self):
+        """It should Update an account in the service"""
+        account = self._create_accounts(1)[0]
+        account.name = "Updated Account"
+        response = self.client.put(
+            f"{BASE_URL}/{account.id}", json=account.serialize()
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.get_json()["name"], "Updated Account")
+
+    def test_update_account_not_found(self):
+        """It should not Update an account that does not exist"""
+        account = AccountFactory()
+        response = self.client.put(
+            f"{BASE_URL}/0", json=account.serialize()
+        )
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+
     def test_list_all_accounts(self):
         """It should List all accounts in the service"""
         self._create_accounts(5)
