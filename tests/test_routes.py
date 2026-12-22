@@ -159,3 +159,11 @@ class TestAccountService(TestCase):
             f"{BASE_URL}/0", json=account.serialize()
         )
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+
+    def test_list_all_accounts(self):
+        """It should List all accounts in the service"""
+        self._create_accounts(5)
+        response = self.client.get(BASE_URL)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.get_json()), 5)
